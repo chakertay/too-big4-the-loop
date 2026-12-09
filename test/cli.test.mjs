@@ -231,6 +231,15 @@ test("add installs only the named skills; an unknown name is refused", () => {
   assert.match(bad.err, /Unknown skill/);
 });
 
+test("add also installs the skills a named skill reads from", () => {
+  const f = fixture();
+  const r = cli(f, "add", "review-intent");
+  assert.equal(r.code, 0, r.err);
+  assert.match(r.out, /Also adding write-intent/);
+  assert.ok(fs.existsSync(path.join(f.repo, ".claude/skills/review-intent/SKILL.md")));
+  assert.ok(fs.existsSync(path.join(f.repo, ".claude/skills/write-intent/references/checklist.md")));
+});
+
 test("list shows every skill by layer and where it is installed", () => {
   const f = fixture();
   cli(f, "add", "grilling");

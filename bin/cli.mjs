@@ -5,7 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { LAYERS, SKILLS, TEMPLATES } from "../src/catalog.mjs";
+import { LAYERS, REQUIRES, SKILLS, TEMPLATES } from "../src/catalog.mjs";
 import { ask, buildConfig, detectDefaults } from "../src/config.mjs";
 import { apply, listFiles, manifestOp, planWrite, readManifest, sha256 } from "../src/files.mjs";
 import { mergeSettings } from "../src/settings.mjs";
@@ -156,8 +156,11 @@ function add(args, flags) {
   if (args.length === 0) throw new UsageError("Name at least one skill. `list` shows them.");
   const unknown = args.filter((s) => !SKILLS.includes(s));
   if (unknown.length) throw new UsageError(`Unknown skill(s): ${unknown.join(", ")}. \`list\` shows them.`);
+  const skills = [...new Set(args.flatMap((s) => [s, ...(REQUIRES[s] ?? [])]))];
+  const extra = skills.filter((s) => !args.includes(s));
+  if (extra.length) console.log(`Also adding ${extra.join(", ")}, which ${args.length > 1 ? "they need" : "it needs"}.`);
   const root = scopeRoot(flags);
-  run(root, skillOps(root, args, flags), flags, readManifest(root));
+  run(root, skillOps(root, skills, flags), flags, readManifest(root));
 }
 
 function list() {

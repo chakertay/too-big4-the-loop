@@ -5,6 +5,8 @@ export const LAYERS = [
     skills: {
       grilling: "Interview round by round until every decision in a plan is settled",
       "grill-me": "User-invoked entry point to grilling",
+      "write-intent": "Grill a raw request into an intent in the author's own words, with evidence from sub-agents",
+      "review-intent": "Check an intent against the twelve-question checklist; one comment per no, never an edit",
       "sdlc-to-spec": "Accepted intent to a reviewed spec, open decisions settled in a grill",
       "sdlc-plan": "Accepted spec to an implementation plan: facts, steps, PR slices, delivery order",
       "plan-to-tickets": "Accepted plan to one tracker issue per PR, with blockers and labels",
@@ -43,6 +45,12 @@ export const LAYERS = [
 ];
 
 export const SKILLS = LAYERS.flatMap((l) => Object.keys(l.skills));
+
+// Skills that read another skill's files, so `add` installs both.
+export const REQUIRES = {
+  "grill-me": ["grilling"],
+  "review-intent": ["write-intent"],
+};
 
 // Installed by `init` into docs/factory/ (the config template is written separately).
 export const TEMPLATES = [
