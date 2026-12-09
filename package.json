@@ -1,0 +1,44 @@
+{
+  "name": "too-big4-the-loop",
+  "version": "0.1.0",
+  "description": "Claude Code skills for an agent software factory: intent to spec to plan to tickets to verified PRs, with a guard hook and templates.",
+  "type": "module",
+  "bin": {
+    "too-big4-the-loop": "bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "skills/",
+    "hooks/guard.cjs",
+    "templates/",
+    "examples/",
+    "factory.config.schema.json",
+    "CHANGELOG.md",
+    "NOTICE"
+  ],
+  "scripts": {
+    "test": "node --test test/cli.test.mjs hooks/guard.test.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "claude-code",
+    "claude",
+    "skills",
+    "agents",
+    "sdlc",
+    "spec-driven-development"
+  ],
+  "author": "Chaker Tayeb",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chakertayeb/too-big4-the-loop.git"
+  },
+  "homepage": "https://github.com/chakertayeb/too-big4-the-loop#readme",
+  "bugs": {
+    "url": "https://github.com/chakertayeb/too-big4-the-loop/issues"
+  }
+}
