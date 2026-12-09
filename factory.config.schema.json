@@ -1,0 +1,315 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/chakertayeb/too-big4-the-loop/factory.config.schema.json",
+  "title": "factory.config.json",
+  "description": "Project facts the skills read instead of hard-coding them. Every skill that needs one of these says \"read <key> from factory.config.json\". Lives at the repository root.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tracker", "baseBranch", "protectedBranches", "checks"],
+  "properties": {
+    "$schema": { "type": "string" },
+
+    "github": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Where pull requests live. The skills call the REST API through `gh api repos/<owner>/<repo>/...`.",
+      "properties": {
+        "repo": {
+          "type": ["string", "null"],
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+          "default": null,
+          "description": "owner/name. null: resolve once per session with `gh repo view --json nameWithOwner --jq .nameWithOwner`."
+        }
+      }
+    },
+
+    "tracker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "description": "The issue tracker the planning and build skills read and write.",
+      "properties": {
+        "kind": {
+          "enum": ["linear", "github", "jira", "other"],
+          "description": "The skills are written against Linear's MCP tools (get_issue, list_issues, save_issue, save_comment, get_document). For any other tracker, map those operations in guidePath."
+        },
+        "mcpServer": {
+          "type": ["string", "null"],
+          "default": "linear",
+          "description": "The name of the MCP server that reaches the tracker, as Claude Code lists it."
+        },
+        "team": {
+          "type": ["string", "null"],
+          "description": "The team (Linear), project key (Jira) or null (GitHub) issues are filed in."
+        },
+        "issuePrefix": {
+          "type": ["string", "null"],
+          "pattern": "^[A-Z][A-Z0-9]*$",
+          "description": "Issue key prefix: ENG for ENG-123. Branch names and commit trailers carry <issuePrefix>-<n>. null for GitHub issues (#123)."
+        },
+        "specProject": {
+          "type": ["string", "null"],
+          "default": null,
+          "description": "The tracker project that holds intents, specs, plans and review-resolution documents. null: the documents live in the repo under changeFolder."
+        },
+        "guidePath": {
+          "type": "string",
+          "default": "docs/factory/issue-tracker.md",
+          "description": "Statuses, labels and the exact tool calls for this tracker. `init` copies templates/issue-tracker.md here."
+        }
+      }
+    },
+
+    "documents": {
+      "enum": ["tracker", "repo"],
+      "default": "tracker",
+      "description": "Where intents, specs, plans and the decision log live. tracker: documents in tracker.specProject (Linear documents). repo: Markdown files under changeFolder, reviewed through pull requests."
+    },
+
+    "baseBranch": {
+      "type": "string",
+      "default": "main",
+      "description": "The branch feature PRs target and agents branch from."
+    },
+    "integrationBranch": {
+      "type": ["string", "null"],
+      "default": null,
+      "description": "The branch that holds every open plan PR merged together (the integrate skill). null: no integration branch; build-pr uses its 'Blockers on two stacks' rule instead."
+    },
+    "protectedBranches": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "default": ["main"],
+      "description": "Branches no agent pushes to, force-pushes or merges into. Usually includes baseBranch."
+    },
+    "skillsBranch": {
+      "type": ["string", "null"],
+      "default": null,
+      "description": "Set only while the skills sit on a branch that is not yet in baseBranch. build-layer then prints prompts that check it out into a read-only worktree. null: the skills are in baseBranch."
+    },
+
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "readyForAgent": { "type": "string", "default": "ready-for-agent", "description": "On an issue: self-contained, its build blockers met; build-layer may start it." },
+        "agentDone": { "type": "string", "default": "agent-done", "description": "On a PR: the agent finished, CI green, every in-scope row PASS; ready for human review." },
+        "doNotMerge": { "type": "string", "default": "do-not-merge", "description": "On the integration branch's draft PR, if the repo has the label." }
+      }
+    },
+
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["typecheck", "lint", "test"],
+      "description": "The exact commands CI runs. Agents run these and nothing else, with output to a file.",
+      "properties": {
+        "typecheck": { "$ref": "#/$defs/commands" },
+        "lint": { "$ref": "#/$defs/commands" },
+        "test": { "$ref": "#/$defs/commands" },
+        "testFile": {
+          "type": ["string", "null"],
+          "default": "npx vitest run {file}",
+          "description": "Runs one test file. {file} is replaced with the path relative to the workspace."
+        },
+        "codegen": {
+          "type": ["string", "null"],
+          "default": null,
+          "description": "A code generation step to run after schema or API changes, with its generated files committed. null: none."
+        }
+      }
+    },
+
+    "workspaces": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": ["."],
+      "description": "Workspace directories with their own test suite. prove-tests-fail runs red-on-base.mjs once per workspace a change touches."
+    },
+    "testRunner": {
+      "enum": ["vitest", "other"],
+      "default": "vitest",
+      "description": "red-on-base.mjs supports vitest. With other, prove-tests-fail does step 3 (break each line by hand) for every test."
+    },
+
+    "verificationPlaybookPath": {
+      "type": "string",
+      "default": "docs/factory/verification-playbook.md",
+      "description": "How each verification category is checked in this project. verify-on-preview holds no recipes of its own; it follows this file's numbered sections."
+    },
+    "changeFolder": {
+      "type": "string",
+      "default": "docs/changes",
+      "description": "Per-change working files: <changeFolder>/<spec-slug>/pr-<k>.md, and the documents themselves when documents is repo."
+    },
+    "layerMapPath": {
+      "type": "string",
+      "default": "docs/factory/layer-map.md",
+      "description": "The delivery map: the layer order, which plans and PRs sit in each layer, and the integration branch line. A tracker document link is also accepted."
+    },
+    "decisionLogPath": {
+      "type": "string",
+      "default": "docs/factory/decision-log.md",
+      "description": "The decision log (templates/decision-log.md row schema). A tracker document link is also accepted."
+    },
+    "mergeStrategyPath": {
+      "type": "string",
+      "default": "docs/factory/merge-strategy.md",
+      "description": "Merge waves and known conflicts, read by integrate and resolve-review."
+    },
+    "reviewResolutionPath": {
+      "type": "string",
+      "default": "docs/factory/reviews",
+      "description": "Where resolve-review writes its verdict documents when documents is repo."
+    },
+
+    "fixCi": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxRounds": { "type": "integer", "minimum": 1, "default": 3, "description": "Rounds that end red before fix-ci stops BLOCKED." },
+        "runTimeoutMinutes": { "type": "integer", "minimum": 1, "default": 45, "description": "Ceiling for one CI run." },
+        "startTimeoutMinutes": { "type": "integer", "minimum": 1, "default": 10, "description": "BLOCKED if no run starts within this." }
+      }
+    },
+    "selfReviewRounds": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 3,
+      "description": "build-pr self-review rounds before an open Critical or High finding stops the run."
+    },
+    "wipLimit": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "default": null,
+      "description": "The most agent PRs that may wait for human review at once. build-layer starts no new build while this many are open with the agentDone label or READY (stacked). null: no limit."
+    },
+    "ci": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ignoredChecks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "reason"],
+            "properties": {
+              "name": { "type": "string", "description": "The check-run name exactly as GitHub shows it." },
+              "reason": { "type": "string", "description": "Why it is ignored, and when to remove the entry. Reported once per run." }
+            }
+          },
+          "default": [],
+          "description": "Checks known to be red on baseBranch itself for reasons no PR can fix. They hold neither the layer gate nor agentDone. Keep this empty whenever you can."
+        },
+        "previewWorkflow": {
+          "type": ["string", "null"],
+          "default": null,
+          "description": "The workflow file that deploys a PR preview, e.g. preview-deploy.yml. null: no previews; verify-on-preview runs only its local loops."
+        }
+      }
+    },
+
+    "roles": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Who decides. Names or handles; the skills ask these people and never decide for them.",
+      "properties": {
+        "intentAcceptor": { "type": "string", "default": "the project lead", "description": "Accepts intents and specs (sdlc-to-spec exit gate)." },
+        "approver": { "type": "string", "default": "the project lead", "description": "Approves review verdicts (resolve-review) and rulings recorded in the decision log." }
+      }
+    },
+    "owners": {
+      "type": "array",
+      "default": [],
+      "description": "Areas only a named person changes: reviewer comments and plan steps that need them go to that owner.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["paths", "owner"],
+        "properties": {
+          "paths": { "type": "array", "items": { "type": "string" } },
+          "owner": { "type": "string" }
+        }
+      }
+    },
+    "gates": {
+      "type": "array",
+      "default": [],
+      "description": "Project-specific checks build-pr runs in its 'Repo gates' step, on top of sibling-paths and prove-tests-fail.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["when", "run"],
+        "properties": {
+          "when": { "type": "string", "description": "What the change touches, in words or as a path glob." },
+          "run": { "type": "string", "description": "A skill name, a command or a rule to follow." }
+        }
+      }
+    },
+
+    "guard": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Rules the PreToolUse hook (.claude/hooks/guard.cjs) enforces. A guardrail against mistakes, not a security boundary.",
+      "properties": {
+        "protectedPaths": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "reason"],
+            "properties": {
+              "path": { "type": "string", "description": "Repo-relative. A trailing / matches everything under it; otherwise the exact file. Compared case-insensitively." },
+              "action": { "enum": ["ask", "deny"], "default": "ask", "description": "ask sends the edit to the user. In a cloud session (CLAUDE_CODE_REMOTE=true) ask becomes deny unless cloudAction says otherwise." },
+              "cloudAction": { "enum": ["ask", "deny", "allow"], "description": "Override for cloud sessions." },
+              "reason": { "type": "string" }
+            }
+          }
+        },
+        "generatedPaths": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "regenerate"],
+            "properties": {
+              "path": { "type": "string", "description": "Repo-relative directory prefix (trailing /) or file." },
+              "regenerate": { "type": "string", "description": "The command that regenerates it, named in the denial." }
+            }
+          },
+          "description": "Generated files never edited by hand: every edit is denied."
+        },
+        "forbiddenCommands": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["pattern", "reason"],
+            "properties": {
+              "pattern": { "type": "string", "description": "A JavaScript regular expression tested against each simple command of a shell line (split on && || ; | and newlines, heredocs removed, leading VAR=value assignments kept)." },
+              "flags": { "type": "string", "default": "", "description": "Regex flags, e.g. i." },
+              "unless": { "type": "string", "description": "A regex; when it also matches, the rule does not fire." },
+              "cwd": { "type": "string", "description": "Fire only when the command runs in this repo-relative directory: \".\" for the repo root, or a directory prefix ending in /." },
+              "action": { "enum": ["ask", "deny"], "default": "deny" },
+              "cloudOnly": { "type": "boolean", "default": false, "description": "Fire only in a cloud session." },
+              "reason": { "type": "string", "description": "Shown to the agent: say what to run instead." }
+            }
+          }
+        }
+      }
+    }
+  },
+
+  "$defs": {
+    "commands": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "One command per workspace or step, run from the repo root."
+    }
+  }
+}

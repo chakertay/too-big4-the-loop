@@ -1,0 +1,68 @@
+{
+  "$schema": "./node_modules/too-big4-the-loop/factory.config.schema.json",
+  "github": { "repo": null },
+  "tracker": {
+    "kind": "linear",
+    "mcpServer": "linear",
+    "team": "ENG",
+    "issuePrefix": "ENG",
+    "specProject": null,
+    "guidePath": "docs/factory/issue-tracker.md"
+  },
+  "documents": "tracker",
+  "baseBranch": "main",
+  "integrationBranch": null,
+  "protectedBranches": ["main"],
+  "skillsBranch": null,
+  "labels": { "readyForAgent": "ready-for-agent", "agentDone": "agent-done", "doNotMerge": "do-not-merge" },
+  "checks": {
+    "typecheck": ["npm run typecheck"],
+    "lint": ["npm run lint"],
+    "test": ["npm test"],
+    "testFile": "npx vitest run {file}",
+    "codegen": null
+  },
+  "workspaces": ["."],
+  "testRunner": "vitest",
+  "verificationPlaybookPath": "docs/factory/verification-playbook.md",
+  "changeFolder": "docs/changes",
+  "layerMapPath": "docs/factory/layer-map.md",
+  "decisionLogPath": "docs/factory/decision-log.md",
+  "mergeStrategyPath": "docs/factory/merge-strategy.md",
+  "reviewResolutionPath": "docs/factory/reviews",
+  "fixCi": { "maxRounds": 3, "runTimeoutMinutes": 45, "startTimeoutMinutes": 10 },
+  "selfReviewRounds": 3,
+  "wipLimit": null,
+  "ci": { "ignoredChecks": [], "previewWorkflow": null },
+  "roles": { "intentAcceptor": "the project lead", "approver": "the project lead" },
+  "owners": [],
+  "gates": [],
+  "guard": {
+    "protectedPaths": [
+      { "path": ".github/CODEOWNERS", "reason": "CODEOWNERS changes need explicit approval" },
+      { "path": ".github/workflows/", "reason": "CI changes need a person: never edit a workflow to make a check pass" },
+      { "path": ".claude/settings.json", "reason": "the hook registration and permissions are the user's" },
+      { "path": ".claude/hooks/", "reason": "the guard itself is the user's" },
+      { "path": "factory.config.json", "reason": "the project facts and guard rules are the user's" }
+    ],
+    "generatedPaths": [],
+    "forbiddenCommands": [
+      {
+        "pattern": "^git\\s+push\\b.*\\s(--force(-with-lease)?|-f)(\\s|$)",
+        "reason": "Never force-push. Merge the base branch in instead."
+      },
+      {
+        "pattern": "^git\\s+push\\s+\\S+\\s+(\\S+:)?(main)(\\s|$)",
+        "reason": "Never push to a protected branch (protectedBranches). Push your own branch and open a PR."
+      },
+      {
+        "pattern": "^npm\\s+(install|i|add)((\\s+-\\S+)*)\\s*$",
+        "reason": "A bare npm install re-resolves every range and can change unrelated packages. Use npm ci, or npm install <pkg>@<version>."
+      },
+      {
+        "pattern": "^gh\\s+pr\\s+merge\\b",
+        "reason": "Agents never merge a PR: a person reviews and merges."
+      }
+    ]
+  }
+}
