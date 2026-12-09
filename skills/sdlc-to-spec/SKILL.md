@@ -5,7 +5,7 @@ description: Turn an accepted intent from the intents register into a reviewed s
 
 # SDLC Design: intent to spec
 
-Our chain is **intent → spec → plan → code**, each step approved before the next starts. How to write an intent is described in the intent template (`templates/intent.md`, installed to docs/factory/intent.md). This skill is the spec step. **One intent gives one spec,** a parent intent included.
+Our chain is **intent → spec → plan → code**, each step approved before the next starts. Intents are written with `write-intent`, from the intent template (`templates/intent.md`, installed to docs/factory/intent.md), and checked with `review-intent`. This skill is the spec step. **One intent gives one spec,** a parent intent included.
 
 **Project facts.** This skill reads `factory.config.json` at the repo root: `documents`, `tracker.specProject`, `tracker.guidePath`, `changeFolder`, `baseBranch`, `protectedBranches`, `roles.intentAcceptor`, `guard.protectedPaths`, `gates`. Tool names are Linear's; for another tracker use the mapping in the tracker guide (`tracker.guidePath`).
 
@@ -19,7 +19,7 @@ Turn an accepted problem into testable requirements, settle every open decision 
 2. **Check its status.**
    - **Accepted:** proceed.
    - **Proposed:** stop and tell the user. Proceed only if they say so. Then record it in the spec's Status line: *"Drafted while the intent was Proposed, at <name>'s request, <date>."*
-   - **Rejected, or no intent:** stop. Intents are written with the intent template (docs/factory/intent.md) and `grill-me`, not by this skill.
+   - **Rejected, or no intent:** stop. Intents are written with `write-intent`, not by this skill.
 3. **Read everything the intent carries.** That means the whole document, its **comments** (what is settled in comments is invisible otherwise; this was the main lesson of the first pilot), any separate Evidence document, and its **Settled in review** section.
 4. **For a child intent,** also read the parent intent and the parent spec. If the parent spec is not Accepted, stop: child specs build on it.
 
