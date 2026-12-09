@@ -4,6 +4,12 @@ All notable changes to this package are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- `write-intent` now ships the intent template in its own `references/`, so it works after a `--global` install or in a repository where `init` never ran. A test keeps the copy identical to `templates/intent.md`.
+
 ## 0.1.1 - 2026-12-09
 
 ### Added

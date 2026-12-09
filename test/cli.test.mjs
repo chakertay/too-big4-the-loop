@@ -294,3 +294,11 @@ test("the installed guard denies what the generated config forbids", () => {
   assert.match(run("git push --force origin feature/x"), /"deny"/);
   assert.equal(run("git push origin feature/x"), "");
 });
+
+test("write-intent ships the same intent template that init installs", () => {
+  assert.equal(
+    sha(path.join(PKG_ROOT, "skills/write-intent/references/intent-template.md")),
+    sha(path.join(PKG_ROOT, "templates/intent.md")),
+    "copy templates/intent.md to skills/write-intent/references/intent-template.md",
+  );
+});

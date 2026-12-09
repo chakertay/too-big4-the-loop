@@ -430,8 +430,9 @@ The grill (or one branch of a split) is done only when all of these hold:
 ## The output step
 
 1. **Assemble** the intent from the project's intent template
-   (`docs/factory/intent.md` when it exists, otherwise this package's
-   `templates/intent.md`). Keep the template's headings and order.
+   (`docs/factory/intent.md` when it exists, otherwise
+   [references/intent-template.md](references/intent-template.md)). Keep the
+   template's headings and order.
 2. **Fill the author's sections with their words, verbatim:** the title, "What
    is wrong or missing?", "What made you notice it?", "Who is affected?", the
    severity in "How often, how bad", "What would better look like?",
