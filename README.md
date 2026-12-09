@@ -7,7 +7,7 @@ intent, the spec and the plan, approve review verdicts, and review and merge
 each PR. Agents do the work in between, and every claim they make comes with
 evidence a reviewer can check.
 
-> Read the write-up of the method: _link to the article_.
+> Read the write-up of the method: [When the feature is too big for the loop](https://chakertayeb.vercel.app/blog/when-the-feature-is-too-big-for-the-loop).
 
 The package installs the skills, a guard hook that blocks the mistakes agents
 keep making, and the document templates the skills read and write. One config
