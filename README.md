@@ -25,8 +25,9 @@ under it; agents do everything else.
  why        it       it                   verdicts
 ```
 
-1. **Intent.** You say what's wrong and why it matters, in your own words. An
-   agent interviews you until it's clear, and gathers the evidence.
+1. **Intent.** You say what's wrong and who it hurts, in your own words. An
+   agent interviews you until the problem is clear, and sub-agents gather the
+   evidence. It never writes the problem for you.
 2. **Spec.** An agent turns it into testable requirements. Anything left
    open, it asks you about, one round of questions at a time, each with a
    recommended answer.
@@ -66,6 +67,26 @@ what it would do without writing anything.
 > committed to the repository. Run `init` inside the project and commit the
 > result.
 
+## Use it
+
+The loop, with what you type in Claude Code at each step:
+
+1. **`/write-intent`** with your raw request ("add X", "this is broken"). It
+   asks you questions until the problem, who it hurts and what better looks
+   like are clear, in your words. You confirm before it saves anything.
+2. **`/review-intent`** (optional) checks an intent someone else wrote
+   against twelve questions, and leaves comments rather than edits.
+3. **`/sdlc-to-spec`** turns the accepted intent into a spec, asking you
+   about every open decision. You accept it.
+4. **`/sdlc-plan`** checks the spec against the code and slices it into
+   small PRs. You accept it.
+5. **`/plan-to-tickets`** creates one issue per PR, with blockers.
+6. **`/build-layer`** starts one agent per ready ticket (or **`/build-pr`**
+   for one ticket). Each PR comes with tests written first and proof they
+   can fail.
+7. **`/resolve-review`** checks a reviewer's requested changes. You approve
+   its verdicts before anything is applied. You review and merge.
+
 <details>
 <summary>All commands</summary>
 
@@ -74,7 +95,7 @@ npx too-big4-the-loop init              # set up this project (asks questions)
 npx too-big4-the-loop init --yes        # same, using the detected answers
 npx too-big4-the-loop init --dry-run    # show what would be written, write nothing
 npx too-big4-the-loop init --global     # skills only, for all your projects (~/.claude/skills/)
-npx too-big4-the-loop add sibling-paths prove-tests-fail   # just these skills
+npx too-big4-the-loop add sibling-paths prove-tests-fail   # just these skills, plus any they need
 npx too-big4-the-loop list              # every skill, and where it's installed
 npx too-big4-the-loop update            # get newer versions of the files
 ```
