@@ -4,6 +4,19 @@ All notable changes to this package are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- `write-intent`: grills a raw request into an intent. Every node of the grill is one of eleven intent mindsets. The author writes the problem, harm, outcomes and constraints in their own words; sub-agents gather the evidence, with provenance; the grill stops only when its frontier is empty, the twelve-question checklist passes, and the author confirms.
+- `review-intent`: runs the twelve-question checklist on an existing intent and writes one comment per "no", citing the mindset and the smell. It never edits the intent.
+- `add` also installs the skills a named skill reads from (`grill-me` brings `grilling`, `review-intent` brings `write-intent`).
+
+### Changed
+
+- `templates/intent.md` is now intent template v0.3: outcomes required, the approach reduced to an optional one-line "First instinct", and new sections for measured frequency, edge cases and "Settled in review".
+- `sdlc-to-spec` points to `write-intent` for writing intents.
+
 ## 0.1.0 - 2026-12-09
 
 First release.

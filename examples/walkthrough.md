@@ -39,9 +39,19 @@ also add one project gate to `factory.config.json`:
 
 and commit `.claude/`, `docs/factory/` and `factory.config.json`.
 
-## 1. Intent: a person writes what and why
+## 1. Intent: `write-intent` turns a request into a problem
 
-The intent is short and written by a person, from `docs/factory/intent.md`:
+The request arrives as a fix: *"add a late fee field to customers"*.
+
+```
+/write-intent  add a late fee field to customers
+```
+
+The skill walks the fix back to the problem. It asks the person who raised it,
+in their own words, who is hurt today and how, and it never writes those
+sentences for them. Meanwhile a read-only sub-agent measures how often staff
+add late fees by hand, and how often they get them wrong. Here is the intent
+the author ends up with:
 
 > **Late fees on overdue invoices.** Customers ask us to add a late fee to
 > overdue invoices by hand, and they get it wrong. Add an optional late fee
@@ -49,7 +59,8 @@ The intent is short and written by a person, from `docs/factory/intent.md`:
 > overdue, shown as its own line. Out of scope: compounding fees, and
 > waiving a fee after it is applied.
 
-The project lead (`roles.intentAcceptor`) marks it accepted.
+`review-intent` checks it against twelve questions before the project lead
+(`roles.intentAcceptor`) marks it accepted.
 
 ## 2. Spec: `sdlc-to-spec`
 

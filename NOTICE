@@ -1,7 +1,21 @@
 too-big4-the-loop
 Copyright (c) 2026 Chaker Tayeb. Licensed under the MIT License (see LICENSE).
 
-This package includes material adapted from the following projects, each
+The intent mindsets, the intent checklist and the intent template
+(skills/write-intent/references/mindsets.md, skills/write-intent/references/
+checklist.md, templates/intent.md, used by skills/write-intent and
+skills/review-intent) are adapted from the guide "Writing an intent.md:
+mindsets, tests and smells" by Iheb Ouelhazi.
+The template is reproduced as published there (v0.3); the mindsets are
+rewritten, with new examples. That guide builds on these public sources:
+
+  - The AI-native SDLC playbook (Anthropic):
+    https://claude.com/resources/articles/the-ai-native-sdlc-playbook
+  - intent.md: https://intent.md/
+  - Spec Kit spec template (GitHub):
+    https://github.com/github/spec-kit/blob/main/templates/spec-template.md
+
+This package also includes material adapted from the following projects, each
 under the MIT License. Their copyright and permission notices follow.
 
 --------------------------------------------------------------------------------

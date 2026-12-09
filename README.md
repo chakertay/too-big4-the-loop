@@ -25,7 +25,8 @@ under it; agents do everything else.
  why        it       it                   verdicts
 ```
 
-1. **Intent.** You write a few lines: what you want and why.
+1. **Intent.** You say what's wrong and why it matters, in your own words. An
+   agent interviews you until it's clear, and gathers the evidence.
 2. **Spec.** An agent turns it into testable requirements. Anything left
    open, it asks you about, one round of questions at a time, each with a
    recommended answer.
@@ -92,7 +93,7 @@ You don't need the whole pipeline on day one. Each step is useful on its own.
 | -- | -- | -- |
 | 1 | `grilling`, `pr-description`, `pr-code-summary` | Better decisions and better PRs. No setup needed |
 | 2 | `prove-tests-fail`, `sibling-paths`, the guard hook | Catch weak tests and missed code paths; block risky agent commands |
-| 3 | `sdlc-to-spec`, `sdlc-plan` | Specs and plans you've actually agreed to |
+| 3 | `write-intent`, `review-intent`, `sdlc-to-spec`, `sdlc-plan` | Problems stated clearly before anyone designs, then specs and plans you've actually agreed to |
 | 4 | `plan-to-tickets`, `build-pr`, `fix-ci`, `verify-on-preview` | An agent builds one planned PR at a time. Try it by hand on a few tickets first |
 | 5 | `build-layer`, `integrate`, `resolve-review` | Many PRs in parallel, and review rounds across a stack of PRs |
 
@@ -104,6 +105,8 @@ name to read exactly what it does.
 **Deciding what to build**
 
 - [`grilling`](skills/grilling/SKILL.md) asks you questions until no decision is left assumed. [`grill-me`](skills/grill-me/SKILL.md) starts it.
+- [`write-intent`](skills/write-intent/SKILL.md) interviews you until a raw request ("add X", "this is broken") becomes an intent: the problem, who it hurts and what better looks like, in your own words. Sub-agents gather the evidence; it never writes your sections for you.
+- [`review-intent`](skills/review-intent/SKILL.md) checks an existing intent against twelve questions and leaves one comment per problem. It never edits the intent.
 - [`sdlc-to-spec`](skills/sdlc-to-spec/SKILL.md) turns your intent into a spec with testable requirements, and waits for you to accept it.
 - [`sdlc-plan`](skills/sdlc-plan/SKILL.md) turns the spec into a plan: facts checked against the code, PR slices, build order. It waits for you to accept it too.
 - [`plan-to-tickets`](skills/plan-to-tickets/SKILL.md) creates one issue per PR, with blockers and labels. It shows you the list first, and running it again never makes duplicates.
@@ -216,3 +219,10 @@ MIT, see [LICENSE](LICENSE). Some skills build on MIT-licensed work from
 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) and
 [mattpocock/skills](https://github.com/mattpocock/skills); their notices are
 in [NOTICE](NOTICE).
+
+The intent mindsets, checklist and template used by `write-intent` and
+`review-intent` come from the guide "Writing an intent.md: mindsets, tests and
+smells" by Iheb Ouelhazi, which builds on Anthropic's
+[AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook),
+[intent.md](https://intent.md/) and GitHub's
+[Spec Kit](https://github.com/github/spec-kit).
