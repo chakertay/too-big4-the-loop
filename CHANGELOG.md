@@ -4,7 +4,7 @@ All notable changes to this package are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.1.1 - 2026-12-09
 
 ### Added
 
@@ -16,6 +16,7 @@ All notable changes to this package are recorded here. The format follows
 
 - `templates/intent.md` is now intent template v0.3: outcomes required, the approach reduced to an optional one-line "First instinct", and new sections for measured frequency, edge cases and "Settled in review".
 - `sdlc-to-spec` points to `write-intent` for writing intents.
+- The README is rewritten for first-time readers, and links the article that explains the method.
 
 ## 0.1.0 - 2026-12-09
 
