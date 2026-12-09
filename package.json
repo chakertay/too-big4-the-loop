@@ -1,6 +1,6 @@
 {
   "name": "too-big4-the-loop",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Claude Code skills for an agent software factory: intent to spec to plan to tickets to verified PRs, with a guard hook and templates.",
   "type": "module",
   "bin": {
