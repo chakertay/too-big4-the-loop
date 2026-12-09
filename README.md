@@ -10,19 +10,19 @@ This package gives Claude Code a way of working for those features. You make
 the decisions; agents do the building. Every claim an agent makes ("tests
 pass", "this can't break X") comes with proof you can check.
 
-📖 The thinking behind it: [When the feature is too big for the loop](https://chakertayeb.vercel.app/blog/when-the-feature-is-too-big-for-the-loop)
+The thinking behind it: [When the feature is too big for the loop](https://chakertayeb.vercel.app/blog/when-the-feature-is-too-big-for-the-loop)
 
 ## How it works
 
-A feature moves through five stages. You step in at the ✋ marks; agents do
-everything else.
+A feature moves through five stages. You step in at each stage with a line
+under it; agents do everything else.
 
 ```
- Intent ──▶ Spec ──▶ Plan ──▶ Tickets ──▶ Pull requests ──▶ Merged
-   ✋         ✋        ✋                      ✋               ✋
- you write  you       you                   you approve      you review
- what and   accept    accept                review verdicts  and merge
- why        it        it
+ Intent --> Spec --> Plan --> Tickets --> Pull requests --> Merged
+   |         |        |                        |               |
+ you write  you      you                  you approve      you review
+ what and   accept   accept               review           and merge
+ why        it       it                   verdicts
 ```
 
 1. **Intent.** You write a few lines: what you want and why.

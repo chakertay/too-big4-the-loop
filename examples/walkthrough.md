@@ -154,10 +154,10 @@ each one against the code and the spec:
 
 | # | Request | Verdict | Why | Approver |
 | -- | -- | -- | -- | -- |
-| 1 | Apply the fee in a separate job | Decline | Spec R5 says once, at the moment of becoming overdue; a separate job opens a window where the invoice is overdue with no fee | ✅ |
-| 2 | Name the line "Late fee", not "Fee" | Accept | — | ✅ |
-| 3 | Guard against applying twice | Accept, already covered | Test `applies the fee once` in `markOverdue.test.ts` | ✅ |
-| 4 | Cap percentage fees at 25% | Ask | Not in the spec; a product decision | ⏳ |
+| 1 | Apply the fee in a separate job | Decline | Spec R5 says once, at the moment of becoming overdue; a separate job opens a window where the invoice is overdue with no fee | Approved |
+| 2 | Name the line "Late fee", not "Fee" | Accept | — | Approved |
+| 3 | Guard against applying twice | Accept, already covered | Test `applies the fee once` in `markOverdue.test.ts` | Approved |
+| 4 | Cap percentage fees at 25% | Ask | Not in the spec; a product decision | Pending |
 
 The project lead (`roles.approver`) approves rows 1–3 and settles row 4 in the
 decision log (D-5: no cap in this release). Phase 2 applies only the approved
