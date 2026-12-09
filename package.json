@@ -35,10 +35,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/chakertayeb/too-big4-the-loop.git"
+    "url": "git+https://github.com/chakertay/too-big4-the-loop.git"
   },
-  "homepage": "https://github.com/chakertayeb/too-big4-the-loop#readme",
+  "homepage": "https://github.com/chakertay/too-big4-the-loop#readme",
   "bugs": {
-    "url": "https://github.com/chakertayeb/too-big4-the-loop/issues"
+    "url": "https://github.com/chakertay/too-big4-the-loop/issues"
   }
 }
